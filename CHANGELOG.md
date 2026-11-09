@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 
 ## [v4.14.12]
 
+### Manager
+
+#### Fixed
+
+- Fixed `wazuh-csyslogd` forwarding alert fields to the `splunk` and `cef` outputs without escaping the characters that delimit fields in those formats. ([#TBD](https://github.com/wazuh/wazuh/issues/TBD))
+
 ## [v4.14.11]
 
 ### Manager
