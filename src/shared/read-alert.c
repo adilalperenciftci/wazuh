@@ -128,7 +128,13 @@ alert_data *GetAlertData(int flag, FILE *fp) {
             char *m;
             size_t z = 0;
             /* End of the alert. */
-            if (_r == 2) {
+            if (_r == 2 && al_data->log == NULL) {
+                /* Every alert ends with its log; a record without log lines is malformed, drop it */
+                FreeAlertData(al_data);
+                os_calloc(1, sizeof(alert_data), al_data);
+                _r = 0;
+                issyscheck = 0;
+            } else if (_r == 2) {
                 if (fseek(fp, -strlen(str), SEEK_CUR) != -1) {
                     return (al_data);
                 } else {
